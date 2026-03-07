@@ -27,48 +27,52 @@
 
 ### 配置文件
 - [x] requirements.txt
-- [x] .env - 环境变量
 - [x] .env.example
 - [x] README.md
 - [x] PROGRESS.md
+- [x] .gitignore
 
-## 待配置 🔧
+### 部署
+- [x] GitHub 仓库创建并同步
+- [x] AWS Lightsail 部署 (35.162.253.176:8000)
+- [x] systemd 服务配置
+- [x] API Keys 配置完成
 
-1. Twilio API - 获取 SID 和 AUTH token
-2. OpenWeatherMap API - 获取天气 API key
-3. Google Maps API - 获取地图 API key
-4. Nova Act Browser Profile - 设置各平台登录态
+## 访问地址 🌐
 
-## 测试 ⚙️
+- **API**: http://35.162.253.176:8000
+- **文档**: http://35.162.253.176:8000/docs
+- **GitHub**: https://github.com/415geek/restaurant-os
+
+## API 端点 📡
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| GET | `/health` | 健康检查 |
+| POST | `/test/daily_summary` | 每日汇总 |
+| POST | `/test/weather_check` | 天气检查 |
+| POST | `/test/review_scan` | 评论扫描 |
+| POST | `/sms` | Twilio Webhook |
+
+## SMS 指令 📱
+
+- `汇总` - 获取每日营业汇总
+- `订3箱餐盒,10磅猪肉` - 下单
+- `取消` - 取消订单
+- `路线` - 获取采购路线
+
+## 服务器管理 🔧
 
 ```bash
-# 启动服务
-python main.py
+# SSH 连接
+ssh -i ~/Downloads/LightsailDefaultKey-us-west-2\ \(1\).pem ubuntu@35.162.253.176
 
-# 测试健康检查
-curl http://localhost:8000/health
+# 查看日志
+journalctl -u restaurant-os -f
 
-# 测试每日汇总
-curl -X POST http://localhost:8000/test/daily_summary
+# 重启服务
+sudo systemctl restart restaurant-os
 
-# 测试天气检查
-curl -X POST http://localhost:8000/test/weather_check
-
-# 测试订单
-curl -X POST http://localhost:8000/test/order_test
+# 查看状态
+sudo systemctl status restaurant-os
 ```
-
-## 部署 🚀
-
-### 服务器信息
-- IP: 35.162.253.176
-- 域名: restaurantos.maxwelllai.com
-- SSH Key: LightsailDefaultKey-us-west-2 (1).pem
-
-### 部署步骤
-1. 同步到 GitHub
-2. SSH 连接服务器
-3. git clone
-4. 安装依赖
-5. 配置 nginx 和 supervisor
-6. 启动服务
